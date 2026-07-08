@@ -1,0 +1,37 @@
+import CTAButton from './CTAButton'
+
+type HeroProps = {
+  restaurantName: string
+  tagline: string
+  backgroundImage: string
+  ctaLabel: string
+  ctaHref: string
+}
+
+function Hero({ restaurantName, tagline, backgroundImage, ctaLabel, ctaHref }: HeroProps) {
+  return (
+    <section
+      id="hero"
+      className="relative flex min-h-screen scroll-mt-20 items-center justify-center px-6 text-center"
+    >
+      <img
+        src={backgroundImage}
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-brand-charcoal/60" />
+      <div className="relative flex flex-col items-center gap-6">
+        <h1 className="font-display text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+          {restaurantName}
+        </h1>
+        <p className="max-w-xl text-lg text-white/90 sm:text-xl">{tagline}</p>
+        <CTAButton href={ctaHref} className="mt-2">
+          {ctaLabel}
+        </CTAButton>
+      </div>
+    </section>
+  )
+}
+
+export default Hero
