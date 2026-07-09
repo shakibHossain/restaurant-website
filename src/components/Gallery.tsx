@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import type { GalleryImage } from '../content'
 import SectionHeading from './SectionHeading'
 
@@ -18,12 +19,14 @@ function Gallery({ images }: GalleryProps) {
           {track.map((image, index) => {
             const isDuplicate = index >= images.length
             return (
-              <img
+              <motion.img
                 key={`${image.id}-${index}`}
                 src={image.src}
                 alt={isDuplicate ? '' : image.alt}
                 aria-hidden={isDuplicate}
                 loading="lazy"
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.3 }}
                 className="aspect-4/3 w-72 flex-none rounded-lg object-cover sm:w-96"
               />
             )
