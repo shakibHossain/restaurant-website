@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import CTAButton from './CTAButton'
 
 const links = [
@@ -20,13 +21,21 @@ function NavBar({ restaurantName }: NavBarProps) {
         </a>
         <nav className="hidden items-center gap-8 sm:flex">
           {links.map((link) => (
-            <a
+            <motion.a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-brand-charcoal transition hover:text-brand-accent-dark"
+              initial="rest"
+              whileHover="hover"
+              className="relative text-sm font-medium text-brand-charcoal"
             >
               {link.label}
-            </a>
+              <motion.span
+                variants={{ rest: { scaleX: 0 }, hover: { scaleX: 1 } }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                style={{ originX: 0 }}
+                className="absolute -bottom-1 left-0 h-px w-full bg-brand-accent-dark"
+              />
+            </motion.a>
           ))}
         </nav>
         <CTAButton href="#reservation" size="sm">
