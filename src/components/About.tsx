@@ -10,10 +10,14 @@ type AboutProps = {
 function About({ heading, quote, body, image }: AboutProps) {
   return (
     <section id="about" className="relative aspect-4/5 scroll-mt-20 overflow-hidden sm:aspect-2/1">
-      <img
+      <motion.img
         src={image}
         alt="Warmly lit restaurant dining room interior"
         loading="lazy"
+        initial={{ scale: 1 }}
+        whileInView={{ scale: 1.1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 20, ease: 'easeOut' }}
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-brand-charcoal/70" />
