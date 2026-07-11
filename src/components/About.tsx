@@ -1,3 +1,5 @@
+import { motion } from 'motion/react'
+
 type AboutProps = {
   heading: string
   quote: string
@@ -7,22 +9,44 @@ type AboutProps = {
 
 function About({ heading, quote, body, image }: AboutProps) {
   return (
-    <section id="about" className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-6 py-24 sm:grid-cols-2 sm:items-center sm:gap-16">
-      <div className="relative">
-        <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-lg bg-brand-accent sm:translate-x-6 sm:translate-y-6" />
-        <img
-          src={image}
-          alt="Lounge seating at a rooftop restaurant in Dhaka"
-          loading="lazy"
-          className="relative aspect-4/5 w-full rounded-lg object-cover"
-        />
-      </div>
-      <div className="flex flex-col gap-4">
-        <h2 className="font-display text-4xl font-semibold tracking-tight text-brand-charcoal sm:text-5xl">
-          {heading}
-        </h2>
-        <p className="font-display text-xl italic text-brand-accent-dark sm:text-2xl">{quote}</p>
-        <p className="text-lg leading-relaxed text-neutral-600">{body}</p>
+    <section id="about" className="relative aspect-4/5 scroll-mt-20 overflow-hidden sm:aspect-2/1">
+      <img
+        src={image}
+        alt="Warmly lit restaurant dining room interior"
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-brand-charcoal/70" />
+      <div className="relative flex h-full items-center justify-center px-6 py-12">
+        <div className="w-full p-8 text-center sm:max-w-3xl sm:px-12 sm:py-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.3, delay: 0, ease: 'easeOut' }}
+            className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+          >
+            {heading}
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.3, delay: 0.1, ease: 'easeOut' }}
+            className="mt-4 font-display text-xl italic text-white sm:text-2xl"
+          >
+            {quote}
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.3, delay: 0.2, ease: 'easeOut' }}
+            className="mt-4 text-lg leading-relaxed text-white/90"
+          >
+            {body}
+          </motion.p>
+        </div>
       </div>
     </section>
   )

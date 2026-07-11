@@ -27,7 +27,7 @@ function Gallery({ images }: GalleryProps) {
                 loading="lazy"
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.3 }}
-                className="aspect-4/3 w-72 flex-none rounded-lg object-cover sm:w-96"
+                className="aspect-4/5 w-96 flex-none rounded-lg object-cover sm:w-lg"
               />
             )
           })}

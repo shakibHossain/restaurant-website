@@ -1,4 +1,5 @@
-export const toTelHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+export const toTelHref = (phone: string) =>
+  `tel:${phone.replace(/[^+\d]/g, "")}`;
 
 export type MenuItem = {
   id: string;
@@ -39,7 +40,7 @@ export const about = {
   quote: "A family recipe, carried from Dhaka to Toronto.",
   body: "Saffron & Sky started with a family recipe box carried over from Dhaka to Toronto. We cook the way our grandmothers did — slow-bhuna curries, hand-rolled fuchka, rice steamed with real saffron and ghee. Every dish here is home-style Bangladeshi cooking, made for a city we now call home too.",
   image:
-    "https://images.unsplash.com/photo-1735574647266-0ab0889e603d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.pexels.com/photos/11236819/pexels-photo-11236819.jpeg?auto=compress&cs=tinysrgb&w=1920",
 };
 
 export const menuItems: MenuItem[] = [
