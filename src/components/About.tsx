@@ -22,35 +22,19 @@ function About({ heading, quote, body, image }: AboutProps) {
       />
       <div className="absolute inset-0 bg-brand-charcoal/70" />
       <div className="relative flex h-full items-center justify-center px-6 py-12">
-        <div className="w-full p-8 text-center sm:max-w-3xl sm:px-12 sm:py-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.3, delay: 0, ease: 'easeOut' }}
-            className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl"
-          >
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="w-full p-8 text-center sm:max-w-3xl sm:px-12 sm:py-8"
+        >
+          <h2 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             {heading}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.3, delay: 0.1, ease: 'easeOut' }}
-            className="mt-4 font-display text-xl italic text-white sm:text-2xl"
-          >
-            {quote}
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.3, delay: 0.2, ease: 'easeOut' }}
-            className="mt-4 text-lg leading-relaxed text-white/90"
-          >
-            {body}
-          </motion.p>
-        </div>
+          </h2>
+          <p className="mt-4 font-display text-xl italic text-white sm:text-2xl">{quote}</p>
+          <p className="mt-4 text-lg leading-relaxed text-white/90">{body}</p>
+        </motion.div>
       </div>
     </section>
   )
