@@ -2,6 +2,10 @@
 
 A onepage website for Saffron & Sky, a fictional restaurant in Toronto.
 
+**Live demo:** [one-page-restaurant-website.vercel.app](https://one-page-restaurant-website.vercel.app)
+
+![Screenshot of the Saffron & Sky hero section](public/screenshot.png)
+
 ## Sections
 
 - **Hero** — full-bleed photo, restaurant name and tagline
