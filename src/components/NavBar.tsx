@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'motion/react'
+import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import CTAButton from './CTAButton'
 
@@ -16,11 +16,23 @@ type NavBarProps = {
 
 function NavBar({ restaurantName }: NavBarProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { scrollY } = useScroll()
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > window.innerHeight)
+  })
+
+  const textColor = scrolled ? 'text-brand-charcoal' : 'text-white'
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-charcoal/10 bg-brand-cream/95 backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? 'border-b border-brand-charcoal/10 bg-brand-cream/95 backdrop-blur' : 'bg-black/20'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#hero" className="font-display text-lg font-semibold text-brand-charcoal">
+        <a href="#hero" className={`font-display text-lg font-semibold ${textColor}`}>
           {restaurantName}
         </a>
         <nav className="hidden items-center gap-8 sm:flex">
@@ -30,7 +42,7 @@ function NavBar({ restaurantName }: NavBarProps) {
               href={link.href}
               initial="rest"
               whileHover="hover"
-              className="relative text-sm font-medium text-brand-charcoal"
+              className={`relative text-sm font-medium ${textColor}`}
             >
               {link.label}
               <motion.span
@@ -51,7 +63,7 @@ function NavBar({ restaurantName }: NavBarProps) {
             onClick={() => setIsOpen((open) => !open)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className="text-brand-charcoal sm:hidden"
+            className={`sm:hidden ${textColor}`}
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
