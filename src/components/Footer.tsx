@@ -1,4 +1,6 @@
+import { ArrowUp } from 'lucide-react'
 import { toTelHref } from '../content'
+import CTAButton from './CTAButton'
 
 type FooterProps = {
   restaurantName: string
@@ -16,6 +18,10 @@ function Footer({ restaurantName, phone, address }: FooterProps) {
         {address} · <a href={toTelHref(phone)} className="hover:text-neutral-900">{phone}</a>
       </p>
       <p className="mt-4">© {year} {restaurantName}. All rights reserved.</p>
+      <CTAButton href="#hero" size="sm" className="mt-6 inline-flex items-center gap-1.5">
+        <ArrowUp size={16} />
+        Scroll to Top
+      </CTAButton>
     </footer>
   )
 }
