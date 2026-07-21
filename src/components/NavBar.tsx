@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
+import { Menu, X } from 'lucide-react'
 import CTAButton from './CTAButton'
 
 const links = [
@@ -13,6 +15,8 @@ type NavBarProps = {
 }
 
 function NavBar({ restaurantName }: NavBarProps) {
+  const [isOpen, setIsOpen] = useState(false)
+
   return (
     <header className="sticky top-0 z-50 border-b border-brand-charcoal/10 bg-brand-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -38,10 +42,37 @@ function NavBar({ restaurantName }: NavBarProps) {
             </motion.a>
           ))}
         </nav>
-        <CTAButton href="#reservation" size="sm">
-          Reserve
-        </CTAButton>
+        <div className="flex items-center gap-3">
+          <CTAButton href="#reservation" size="sm">
+            Reserve
+          </CTAButton>
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            className="text-brand-charcoal sm:hidden"
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
+      {isOpen && (
+        <nav className="absolute inset-x-0 top-full border-t border-brand-charcoal/10 bg-brand-cream sm:hidden">
+          <div className="flex flex-col px-6 py-2">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="py-3 text-sm font-medium text-brand-charcoal"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   )
 }
