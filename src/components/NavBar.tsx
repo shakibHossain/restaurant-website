@@ -20,7 +20,7 @@ function NavBar({ restaurantName }: NavBarProps) {
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setScrolled(latest > window.innerHeight)
+    setScrolled(latest > 24)
   })
 
   const textColor = scrolled ? 'text-brand-charcoal' : 'text-white'
@@ -28,7 +28,7 @@ function NavBar({ restaurantName }: NavBarProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'border-b border-brand-charcoal/10 bg-brand-cream/95 backdrop-blur' : 'bg-black/20'
+        scrolled ? 'border-b border-brand-charcoal/10 bg-brand-cream/95 backdrop-blur' : ''
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
